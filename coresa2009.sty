@@ -1,0 +1,82 @@
+%%%% feuile de style LaTeX pour CORESA'09.
+%%%%
+%%%% fichier obtenu a partir du fichier de style pour CORESA'2001
+%%%% modifie par Eric Guerin (LIRIS), par J.Ph.Vandeborre (MIIRE/
+%%%% LIFL/INT), et O. Lezoray (LUSAC/UCBN) pour CORESA'2006 et par 
+%%%% B. Baccot (IRIT/ENSEEIHT) pour CORESA'09.
+%%%%
+%%%% usage: copier ce fichier sous le nom coresa2009.sty sous votre
+%%%% repertoire courant. La source du fichier LaTeX doit debuter par
+%%%%
+%%%% 1/ pour LaTeX2e:
+%%%%      \documentclass[a4paper]{article}
+%%%%      \usepackage{coresa2009}
+%%%%      \usepackage{french}
+%%%%
+%%%% 2/ pour LaTeX:
+%%%%      \documentstyle[a4paper,french]{article}
+%%%%      \input{coresa2009}
+
+
+
+
+\def\fileversion{0.1}
+\def\filedate{2008/09/17}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{coresa2009}[\filedate\space\fileversion\space
+Style pour CORESA 2009 (O. Lezoray)]
+\RequirePackage[frenchb]{babel}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{times}
+\RequirePackage{caption2}
+\renewcommand{\captionfont}{\it}
+\renewcommand{\captionlabelfont}{\rm}
+\renewcommand{\captionlabeldelim}{~--}
+% placement par défaut des figures : HERE
+\floatplacement{figure}{H}
+% deux colonnes
+\twocolumn
+\sloppy
+\flushbottom
+\parindent 0em
+\leftmargini 2em
+\leftmarginv .5em
+\leftmarginvi .5em
+\marginparwidth 20pt
+\marginparsep 10pt
+\oddsidemargin -0.77cm
+\evensidemargin -0.77cm
+
+\topmargin      0mm
+\headheight     0mm
+\headsep        1mm
+%\evensidemargin 0mm
+%\oddsidemargin  0mm
+\textheight     9.4in
+\textwidth      6.875in
+\columnsep      1cm
+
+\pagestyle{empty}
+\def\@normalsize{\@setsize\normalsize{10pt}\xpt\@xpt
+\abovedisplayskip 10pt plus2pt minus5pt\belowdisplayskip \abovedisplayskip
+\abovedisplayshortskip \z@ plus3pt\belowdisplayshortskip 6pt plus3pt
+minus3pt\let\@listi\@listI}
+\def\section{\@startsection {section}{1}{\z@}
+        {-1ex plus -.2ex minus -.2ex}{1ex plus .2ex}{\Large\bf}}
+\def\subsection{\@startsection {subsection}{2}{\z@}
+        {-1ex plus -.2ex minus -.2ex}{1ex plus .2ex}{\large\bf}}
+\renewcommand{\subsubsection}[1]{\paragraph*{\bf #1.}}
+\def\paragraph{\@startsection {paragraph}{4}{\z@}
+        {-1ex plus -.2ex minus -.2ex}{-1em}{\normalsize\bf}}
+\def\subparagraph{\@startsection {subparagraph}{4}{\parindent}
+        {-1ex plus -.2ex minus -.2ex}{-1em}{\normalsize\bf}}
+%\Figure{Titre}{label}{nomfichier}{largeur}
+\def\Figure#1#2#3#4{\begin{figure}%
+   \begin{center}
+   \includegraphics[width=#4\linewidth]{#3}
+   \end{center}
+   \caption{#1}
+   \label{#2}
+   \end{figure}%
+}
