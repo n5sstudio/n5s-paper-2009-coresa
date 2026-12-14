@@ -1,0 +1,10 @@
+# Fichiers generes par compiler.bat
+*.aux
+*.bbl
+*.blg
+*.dvi
+*.log
+*.out
+*.ps
+!img/*.ps
+*.pdf
