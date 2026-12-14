@@ -30,7 +30,7 @@
 
 \subsection*{Résumé}
 {\em
-Dans cet article, nous proposons une méthode de tatouage informée hiérarchique sur des images fixes, pouvant s'adapter à la vidéo. A partir d'un message dont l'information est hiérarchisée, nous souhaitons la dissimuler de manière hiérarchique dans le document hôte. Ainsi l'acquéreur du document haute résolution aura accès à l'ensemble des données insérées, contrairement à celui qui possède une résolution inférieure où l'extraction ne sera que partielle.
+Dans cet article, nous proposons une méthode de tatouage informée hiérarchique sur des images fixes, pouvant s'adapter à la vidéo. À partir d'un message dont l'information est hiérarchisée, nous souhaitons la dissimuler de manière hiérarchique dans le document hôte. Ainsi l'acquéreur du document haute résolution aura accès à l'ensemble des données insérées, contrairement à celui qui possède une résolution inférieure où l'extraction ne sera que partielle.
 
 Pour ce faire trois types de tatouage basés sur QIM\footnote{QIM : Quantization Index Modulation} \cite{chen2001} sont évalués sur des supports d'insertion différents (séparés, emboîtés et glissants). Les résultats obtenus montrent que le tatouage hiérarchique de message hiérarchisé peut être réalisé de manière imperceptible et robuste, et que les espaces emboîtés et glissants assurent une plus grande robustesse.
 }
@@ -43,7 +43,7 @@ Tatouage informé, tatouage hiérarchique, suivi de copie, traçabilité
 	
 Les documents vidéos hiérarchiques sont des supports numériques pouvant s'adapter en résolution spatiale, temporelle, en qualité et en débit. L'information hiérarchisée peut être distribuée sur un téléphone portable ou un écran haute définition par exemple. Dans le but de protéger ce type de document et d'enrichir son contenu, nous nous intéressons au tatouage informé hiérarchique de messages hiérarchiques.
 
-Le tatouage hiérarchique (\emph{scalable watermarking}) n'est pas encore clairement défini pour l'ensemble de la communauté scientifique. C'est en 1998, que Wang et Icuo \cite{wang1998} introduisent cette notion. Depuis 2003, la définition qui fait référence est celle de Piper \emph{et al.} \cite{piper2003} mais ne prend en compte que des techniques d'insertion par étalement de spectre. Elles sont non-informées, donc de faible capacité et peu robustes.
+Le tatouage hiérarchique (\emph{scalable watermarking}) n'est pas encore clairement défini pour l'ensemble de la communauté scientifique. C'est en 1998, que Wang et Kuo \cite{wang1998} introduisent cette notion. Depuis 2003, la définition qui fait référence est celle de Piper \emph{et al.} \cite{piper2003} mais ne prend en compte que des techniques d'insertion par étalement de spectre. Elles sont non-informées, donc de faible capacité et peu robustes.
 
 Dans nos travaux, nous considérons des documents hiérarchiques en résolution spatiale et des méthodes d'insertion informées. Par tatouage hiérarchique, nous entendons que la marque doit être détectable dans un ensemble fixé de résolutions.
 
@@ -56,12 +56,12 @@ Dans cet article, nous détaillons en section \ref{sec:proposed}, la méthode d�
 \section{Méthode Proposée}
 	\label{sec:proposed}
 	
-Dans cette section, nous présentons les objectifs et les stratégies de hiérarchisation de nos méthodes (\ref{subsec:strategies}). Puis, nous rappellons brièvement l'algorithme QIM (\ref{subsec:qim}) et nous décrivons nos algorithmes d'insertion (\ref{subsec:embedding}) et d'extraction (\ref{subsec:extracting}) des messages hiérarchiques en utilisant nos supports d'insertion.
+Dans cette section, nous présentons les objectifs et les stratégies de hiérarchisation de nos méthodes (\ref{subsec:strategies}). Puis, nous rappelons brièvement l'algorithme QIM (\ref{subsec:qim}) et nous décrivons nos algorithmes d'insertion (\ref{subsec:embedding}) et d'extraction (\ref{subsec:extracting}) des messages hiérarchiques en utilisant nos supports d'insertion.
 	
 	\subsection{Objectifs et stratégies de hiérarchisation}
 		\label{subsec:strategies}
 	
-Le but de la méthode est de proposer une technique de tatouage, hiérarchique et informée, d'un message dont l'information est hiérarchisée, sur des images. Supposons qu'un client ait fait l'acquisition d'un film tatoué parmi différentes résolutions : HD 1080i, HD 780p, DVD (DV-PAL), etc... Dans le cadre d'une application de traçabilité (\emph{fingerprinting}), l'information primordiale qui nous intéresse concerne les coordonnées du client (nom, prénom, date d'achat), et ce qui caractérise le document acheté correspond à de l'information secondaire (titre du film, réalisateur, résumé).
+Le but de la méthode est de proposer une technique de tatouage, hiérarchique et informée, d'un message dont l'information est hiérarchisée, sur des images. Supposons qu'un client ait fait l'acquisition d'un film tatoué parmi différentes résolutions : HD 1080i, HD 720p, DVD (DV-PAL), etc. Dans le cadre d'une application de traçabilité (\emph{fingerprinting}), l'information primordiale qui nous intéresse concerne les coordonnées du client (nom, prénom, date d'achat), et ce qui caractérise le document acheté correspond à de l'information secondaire (titre du film, réalisateur, résumé).
 
 Ainsi, nous pouvons découper le message en trois paquets. Par exemple, dans le premier nous considérons les informations de l'utilisateur, puis dans le second les principales métadonnées du film (titre, réalisateur) et dans le dernier un bref résumé.
 
@@ -69,12 +69,11 @@ En fonction de la résolution obtenue, l'acquéreur n'a accès qu'à une partie 
 
 Nous avons porté notre attention sur une approche QIM proposée par Chen et Wornell \cite{chen2001} car l'algorithme est rapide et peut s'adapter aisément à du tatouage de vidéos.
 
-Nous supposerons, que nous avons une image hiérarchique décomposée en $n$ niveaux de résolution. Nous souhaitons donc insérer un message hiérarchique et sur les résolutions inférieures pouvoir en extraire une partie. L'image est décomposée en $n$ niveaux dans le domaine des ondelettes Daubechies 9/7 \cite{antonini1992}. Ces niveaux sont caractérisés par les coefficients des sous-bandes $\{HH, LH, HL\}$ et sera noté $\forall i \in \{1, \ldots, n\}$, le i$^{eme}$ niveau $X_i = \{HH_i, LH_i, HL_i\}$ (\emph{cf.} Figure \ref{fig:ondelettes}).
+Nous supposerons, que nous avons une image hiérarchique décomposée en $n$ niveaux de résolution. Nous souhaitons donc insérer un message hiérarchique et sur les résolutions inférieures pouvoir en extraire une partie. L'image est décomposée en $n$ niveaux dans le domaine des ondelettes Daubechies 9/7 \cite{antonini1992}. Ces niveaux sont caractérisés par les coefficients des sous-bandes $\{HH, LH, HL\}$ et sera noté $\forall i \in \{1, \ldots, n\}$, le $i$\ieme{} niveau $X_i = \{HH_i, LH_i, HL_i\}$ (\emph{cf.} Figure \ref{fig:ondelettes}).
 
 \begin{figure}[htp]
-	\begin{center}
+	\centering
 		\includegraphics[width=0.20\textwidth]{./img/ondelettes.eps}
-	\end{center}
 	\caption{Schéma d'une décomposition en ondelettes sur trois niveaux.}
 	\label{fig:ondelettes}
 \end{figure}
@@ -86,7 +85,7 @@ Nous présentons les différentes constructions des supports d'insertion des paq
 			\subsubsection{Méthode des supports séparés}
 				\label{subsubsec:separe}
 
-Lorsque nous tatouons sur des niveaux séparées (\emph{cf.} Figure \ref{fig:separe}), d'après les notations nous avons trivialement :
+Lorsque nous tatouons sur des niveaux séparés (\emph{cf.} Figure \ref{fig:separe}), d'après les notations nous avons trivialement :
 
 \begin{equation*}
 	\label{eq:separe}
@@ -94,12 +93,11 @@ Lorsque nous tatouons sur des niveaux séparées (\emph{cf.} Figure \ref{fig:sep
 \end{equation*}
 
 \begin{figure}[htp]
-	\begin{center}
+	\centering
 		\subfigure[Ex : $Supp(2)$]
 		{\label{fig:separe-a}\includegraphics[width=0.20\textwidth]{./img/support_2_methode_1.eps}}
 		\subfigure[Ex : $Supp(3)$]
 		{\label{fig:separe-b}\includegraphics[width=0.20\textwidth]{./img/support_3_methode_1.eps}}
-	\end{center}
 	\caption{Représentation graphique des supports pour la méthode d'insertion sur des supports séparés.}
 	\label{fig:separe}
 \end{figure}	
@@ -117,12 +115,11 @@ De manière hiérarchique, nous pouvons choisir de tatouer sur l'ensemble des co
 Exemple : L'image est décomposée en trois niveaux ($n = 3$), $Supp(2) = X_3 \cup X_2$ et $Supp(3) = X_3 \cup X_2 \cup X_1$ (\emph{cf.} Figure \ref{fig:emboites}).
 
 \begin{figure}[htp]
-	\begin{center}
+	\centering
 		\subfigure[Ex : $Supp(2)$]
 		{\label{fig:emboites-a}\includegraphics[width=0.20\textwidth]{./img/support_2_methode_2.eps}}
 		\subfigure[Ex : $Supp(3)$]
 		{\label{fig:emboites-b}\includegraphics[width=0.20\textwidth]{./img/support_3_methode_2.eps}}
-	\end{center}
 	\caption{Représentation graphique des supports pour la méthode d'insertion sur des supports emboîtés.}
 	\label{fig:emboites}
 \end{figure}	
@@ -142,12 +139,11 @@ Nous pouvons également conserver une intersection des espaces d'insertion en no
 Exemple : Nous fixons $n = 3$ et $p = 1$, $Supp(1) = X_3 \cup X_2 $ et $Supp(2) = X_2 \cup X_1$ (\emph{cf.} Figure \ref{fig:chevauche})
 
 \begin{figure}[htp]
-	\begin{center}
+	\centering
 		\subfigure[Ex : $Supp(1)$ $(p = 1)$]
 		{\label{fig:chevauche-a}\includegraphics[width=0.20\textwidth]{./img/support_2_methode_3.eps}}
 		\subfigure[Ex : $Supp(2)$ $(p = 1)$]
 		{\label{fig:chevauche-b}\includegraphics[width=0.20\textwidth]{./img/support_3_methode_3.eps}}
-	\end{center}
 	\caption{Représentation graphique des supports pour la méthode d'insertion sur des supports glissants.}
 	\label{fig:chevauche}
 \end{figure}
@@ -175,7 +171,7 @@ Nous définissons ensuite un ensemble de sous-latices $\Lambda_i$ tel que $\fora
 
 Dans l'algorithme QIM \cite{chen2001}, chaque message $m_i$ est représenté par une sous-latice $\Lambda_i$. Le but de la méthode est de trouver la plus proche du signal hôte $X$ codant le message $m_j$. Le vecteur hôte $X$ est alors déplacé dans la sous-latice $\Lambda_{j}$ (\emph{cf.} Algorithme \ref{algo:qim}). Lors de la détection, il suffit de relever à quelle sous-latice appartient le signal reçu et ainsi de connaître le message transmis.
 
-\restylealgo{ruled}
+\RestyleAlgo{ruled}
 \begin{algorithm}
 	\Entree{Une image $X \in {\mathbb{R}^N}$, un message $m_j \in \{0 ; 1\}^L$ et une clé secrète $K$}
 	\Res{L'image tatouée $Y \in {\mathbb{R}^N}$}
@@ -184,7 +180,7 @@ Dans l'algorithme QIM \cite{chen2001}, chaque message $m_i$ est représenté par
 	\Deb{
 		Construire la latice $\Lambda$ et les sous-latice $\Lambda_i$ \;
 	\BlankLine
-		Déplacer le vecteur $X$ dans la sous-latice la plus proche $\Lambda_{j}$, nous obtienons le vecteur $Y$ ;
+		Déplacer le vecteur $X$ dans la sous-latice la plus proche $\Lambda_{j}$, nous obtenons le vecteur $Y$ ;
 	}
 	\BlankLine
 	
@@ -195,16 +191,14 @@ Dans l'algorithme QIM \cite{chen2001}, chaque message $m_i$ est représenté par
 	\subsection{Algorithme d'insertion du message}
 		\label{subsec:embedding}
 		
-Nous détaillons dans cette section les hypothèses que verifient nos données lors de nos expériences et l'ensemble des pré-traitements avant l'insertion du message (transformations ondelettes, séparation des coefficients ondelettes, construction des supports et des lattices) qui décrivent nos algorithmes d'insertion de données (\emph{cf.} Figure \ref{fig:algo}).
+Nous détaillons dans cette section les hypothèses que vérifient nos données lors de nos expériences et l'ensemble des pré-traitements avant l'insertion du message (transformations ondelettes, séparation des coefficients ondelettes, construction des supports et des lattices) qui décrivent nos algorithmes d'insertion de données (\emph{cf.} Figure \ref{fig:algo}).
 
-\begin{center}
 	\begin{figure}[!ht]
 		\centering
-		\includegraphics[width=0.5 \textwidth]{./img/algo.eps}
+		\includegraphics[width=\columnwidth]{./img/algo.eps}
 		\caption{Schéma général de l'algorithme de tatouage.}
 		\label{fig:algo}
 	\end{figure}
-\end{center}
 		
 		\subsubsection{Données initiales}
 			\label{subsubsec:data}		
@@ -224,10 +218,10 @@ Avant de procéder à l'insertion, nous décomposons l'image $I$ dans le domaine
 Une fois la transformation effectuée, nous séparons les coefficients en $n$ sous-ensembles :
 \begin{itemize}
 	\item $LL_n$ : l'ensemble des coefficients contenant de l'information spatiale. Il s'agit des coefficients de l'image d'approximation, une imagette qui est la représentation de l'image originale en très basse résolution ;
-	\item $X_{i}$ : l'ensemble des coefficients correspondant du $i^{er}$ niveau de la décomposition ;
+	\item $X_{i}$ : l'ensemble des coefficients correspondant du $i$\ieme{} niveau de la décomposition ;
 \end{itemize}
 
-Cette séparation effectuée, nous obtenons $n$ niveaux de décomposition, donc $(n + 1)$ résolutions différentes. Nous reconstruisons la $j^{eme}$ image par la transformée inverse en ondelettes à partir des coefficients $LL_n \cup \bigcup_{i = 0}^{j - 1} X_{n - i + 1}$.
+Cette séparation effectuée, nous obtenons $n$ niveaux de décomposition, donc $(n + 1)$ résolutions différentes. Nous reconstruisons la $j$\ieme{} image par la transformée inverse en ondelettes à partir des coefficients $LL_n \cup \bigcup_{i = 0}^{j - 1} X_{n - i + 1}$.
 
 
 		\subsubsection{Construction des supports et des latices}
@@ -247,7 +241,7 @@ Sur chaque support, et quelle que soit la méthode utilisée, la construction de
 
 L'insertion du message se fait en appliquant l'algorithme QIM \cite{chen2001} en construisant pour chaque support d'insertion $Supp(i)$ une latice $\Lambda$ où nous dissimulons une partie du message $m_i$. Il suffit ensuite d'effectuer les transformations inverses et retourner l'image tatouée. L'algorithme est plus détaillé dans l'Algorithme \ref{algo:embedding}).
 
-\restylealgo{ruled}
+\RestyleAlgo{ruled}
 \begin{algorithm}
 	\Entree{Une image $X \in {\mathbb{R}^N}$, une clé secrète $K$ et un message hiérarchisé $m \in \{0 ; 1\}^L = (m_i)_{i = 1 \cdots k}$}
 	\Res{L'image tatouée $Y \in {\mathbb{R}^N}$}
@@ -287,7 +281,7 @@ L'insertion du message se fait en appliquant l'algorithme QIM \cite{chen2001} en
 
 La détection du message se fait de manière analogue à l'algorithme QIM. Nous nous ramenons à une image transformée par les même méthodes que lors de l'insertion, et par projection orthogonale, il suffit de déterminer dans quelle latice $\Lambda_i$ se trouve la projection l'image reçue, nous retrouvons ainsi le message $m_i$ correspondant. (\emph{cf.} Algorithme \ref{algo:extracting}).
 
-\restylealgo{ruled}
+\RestyleAlgo{ruled}
 \begin{algorithm}
 	\Entree{Une image $Y' \in {\mathbb{R}^N}$ et une clé secrète $K$}
 	\Res{Un message $m' \in \{0 ; 1\}^L$}
@@ -330,53 +324,47 @@ La détection du message se fait de manière analogue à l'algorithme QIM. Nous 
 	
 Pour chaque expérience effectuée, nous avons pris un jeu de 100 images de dimension $512 \times 512$ extraites de la base BOWS\footnote{BOWS : http://bows2.gipsa-lab.inpg.fr/}. Pour chaque image, nous tatouons à un PSNR\footnote{PSNR : Peak Signal to Noise Ratio} de $45$ $dB$ environ, et effectuons une décomposition en ondelettes sur deux niveaux ($n = 2$). Nous disposons d'un message hiérarchique $m$ de $192$ bits qui est inséré dans l'image (soit $96$ bits par support).
 
-Nous rappellons que notre message est hiérarchisé par ordre d'importance des informations. Pour des applications de traçabilité, les informations prioritaires sont les coordonées du client. Elles sont dans un paquet qui est inséré dans le support le plus robuste. Si le paquet contient des informations moins importantes, alors il est tatoué sur un support moins robuste.
+Nous rappelons que notre message est hiérarchisé par ordre d'importance des informations. Pour des applications de traçabilité, les informations prioritaires sont les coordonnées du client. Elles sont dans un paquet qui est inséré dans le support le plus robuste. Si le paquet contient des informations moins importantes, alors il est tatoué sur un support moins robuste.
 
 Avant l'extraction du message dans chaque niveau, nous étudions la robustesse de l'insertion face à trois types d'attaques : filtrage gaussien (\ref{subsec:filtrage}), attaque valumétrique (\ref{subsec:val}) et compression JPEG (\ref{subsec:jpeg}). Ces attaques sont effectuées sur la haute résolution de l'image tatouée. Nous comparons ici les méthodes de tatouage sur des supports séparés et sur des supports emboîtés. Dans le cas où $n = 2$, les supports glissants sont équivalents aux supports emboîtés.
 
-	\subsection {Robustesse au filtrage gaussien}
+	\subsection{Robustesse au filtrage gaussien}
 		\label{subsec:filtrage}
 
 Nous représentons le BER\footnote{BER : Bit Error Rate $(= \frac{\textrm{Nombre de bits erronés}}{\textrm{Nombre de bits total}})$} en fonction de l'écart-type du filtre gaussien (\emph{cf.} Figure \ref{fig:filter}). Nous remarquons trivialement que l'extraction dans les hautes fréquences est moins robuste que dans les basses, ce qui correspond à nos attentes. De ce point de vue, notons que les résultats ne sont pas perturbés sur les basses fréquences, la méthode des supports emboîtés reste équivalente à un tatouage sur des supports séparés.
 
-\begin{center}
 	\begin{figure}[!ht]
 		\centering
-		\includegraphics[width=0.5\textwidth]{./img/attack_filtering}
+		\includegraphics[width=\columnwidth]{./img/attack_filtering}
 		\caption{Représentation graphique du BER en fonction de l'écart-type lors du filtrage gaussien.}
 		\label{fig:filter}
 	\end{figure}
-\end{center}
 
-	\subsection {Robustesse aux attaques valumétrique}
+	\subsection{Robustesse aux attaques valumétriques}
 		\label{subsec:val}
 		
 De la même façon, nous représentons le taux d'erreur binaire en fonction du facteur valumétrique (\emph{cf.} Figure \ref{fig:value}). Le comportement de chaque support est identique. Autour de la valeur 1, il n'y a aucune perte des données. En faisant du \emph{down-scaling} le taux d'erreur binaire croît brutalement pour se stabiliser à environ $30\%$. Pour l'opération inverse, la perte est plus progressive et moins importante.
 
 Ces résultats sont typiques des approches basées quantification. Ils peuvent être améliorés par l'approche de Abrardo \emph{et al.} \cite{abrardo2005} qui propose une modification de QIM qui permet d'améliorer la robustesse aux attaques valumétriques. Quel que soit le type d'insertion, nous constatons qu'à l'extraction, le BER est quasiment identique.
 
-\begin{center}
 	\begin{figure}[!ht]
 		\centering
-		\includegraphics[width=0.5 \textwidth]{./img/attack_valumetric}
+		\includegraphics[width=\columnwidth]{./img/attack_valumetric}
 		\caption{Représentation graphique du BER en fonction du facteur valumétrique.}
 		\label{fig:value}
 	\end{figure}
-\end{center}
 		
-	\subsection {Robustesse à la compression JPEG}
+	\subsection{Robustesse à la compression JPEG}
 		\label{subsec:jpeg}
 		
-Nous nous intéressons ici à la compression JPEG. En fonction du facteur de qualité JPEG nous représentons le taux d'erreur binaire (\emph{cf.} Figure \ref{fig:jpeg}). Egalement comme nous pouvions nous y attendre l'insertion dans les basses fréquences est plus robuste que dans les hautes. 
+Nous nous intéressons ici à la compression JPEG. En fonction du facteur de qualité JPEG nous représentons le taux d'erreur binaire (\emph{cf.} Figure \ref{fig:jpeg}). Également comme nous pouvions nous y attendre l'insertion dans les basses fréquences est plus robuste que dans les hautes. 
 
-\begin{center}
 	\begin{figure}[!ht]
 		\centering
-		\includegraphics[width=0.5\textwidth]{./img/attack_jpg}
+		\includegraphics[width=\columnwidth]{./img/attack_jpg}
 		\caption{Représentation graphique du BER en fonction du facteur de qualité JPEG.}
 		\label{fig:jpeg}
 	\end{figure}
-\end{center}
 
 Notons que la méthode de tatouage sur des supports emboîtés est plus robuste sur les hautes fréquences pour des facteurs de qualité $\geq 50\%$. Pour les facteurs de qualité $\leq 50\%$, la courbe suit asymptotiquement celle du tatouage sur des niveaux séparés en hautes fréquences. De plus, sur les basses fréquences, le chevauchement des supports d'insertion n'influe pas sur le comportement du taux d'erreur binaire en fonction du facteur de qualité.
 
@@ -385,7 +373,7 @@ Notons que la méthode de tatouage sur des supports emboîtés est plus robuste 
 
 Dans cet article, nous avons proposé de nouveaux supports d'insertion en vue d'un tatouage hiérarchique de message hiérarchique. Le message est découpé en $k$ paquets $(k < n)$ et les plus importants sont tatoués dans les supports les plus robustes. Nous pouvons alors appliquer ces techniques sur des vidéos dans le cadre d'applications au suivi de copie et à de l'enrichissement.
 
-L'approche des supports emboîtés possède un léger avantage par rapport à une technique de tatouage sur des supports séparés. Nous conservons des propriétés de robustesse équivalentes, et meilleures pour la compression JPEG, sans pour autant perturber les basses fréquences. Les approches QIM étant très rapides, il est envisagable de transposer ces approches à du tatouage de vidéos.
+L'approche des supports emboîtés possède un léger avantage par rapport à une technique de tatouage sur des supports séparés. Nous conservons des propriétés de robustesse équivalentes, et meilleures pour la compression JPEG, sans pour autant perturber les basses fréquences. Les approches QIM étant très rapides, il est envisageable de transposer ces approches à du tatouage de vidéos.
 
 \bibliographystyle{coresa2009}
 \bibliography{coresa2009}
