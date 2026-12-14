@@ -1,0 +1,39 @@
+name: Compilation LaTeX
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write # nécessaire pour créer la release
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Même chaîne que compiler.bat : latex, bibtex, dvips, ps2pdf
+      # (pas de pdflatex : les figures img/attack_*.ps sont en PostScript)
+      - name: Compiler l'article
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: coresa2009.tex
+          args: -pdfps -interaction=nonstopmode -halt-on-error -file-line-error
+
+      - name: Publier le PDF en artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coresa2009-pdf
+          path: coresa2009.pdf
+
+      # Sur un tag vX.Y.Z : crée la release GitHub avec le PDF attaché
+      - name: Créer la release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: coresa2009.pdf
+          generate_release_notes: true
